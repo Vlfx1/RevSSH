@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  go-test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: code/go.mod
+      - name: Vet
+        working-directory: code
+        run: go vet ./...
+      - name: Test
+        working-directory: code
+        run: |
+          go test -count=1 ./...
+          go test -race -count=1 ./internal/contract ./internal/gate ./internal/registry ./internal/sshconfig ./internal/client
+      - name: Cross-compile check (linux/amd64)
+        working-directory: code
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: amd64
+        run: |
+          mkdir -p /tmp/revssh-ci-dist
+          go build -o /tmp/revssh-ci-dist/revssh ./cmd/revssh
+          go build -o /tmp/revssh-ci-dist/revssh-client-linux-amd64 ./cmd/revssh-client
+      - name: Cross-compile check (linux/arm64 client)
+        working-directory: code
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: arm64
+        run: go build -o /tmp/revssh-ci-dist/revssh-client-linux-arm64 ./cmd/revssh-client
+      - name: Cross-compile check (windows/amd64 client)
+        working-directory: code
+        env:
+          CGO_ENABLED: '0'
+          GOOS: windows
+          GOARCH: amd64
+        run: go build -o /tmp/revssh-ci-dist/revssh-client-windows-amd64.exe ./cmd/revssh-client
+
+  release-gates:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gate self-tests
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check_gates.ps1 -SelfTestOnly
+      - name: Secret scan self-test
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check_secrets.ps1 -SelfTest
+      - name: Secret scan
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check_secrets.ps1
+
+  android-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Run Android unit tests
+        run: cd android && chmod +x gradlew && ./gradlew testDebugUnitTest --no-daemon

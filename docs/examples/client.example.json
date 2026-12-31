@@ -1,0 +1,16 @@
+{
+  "host": "203.0.113.10",
+  "port": 22,
+  "user": "tunnel-r",
+  "key_path": "./keys/device_ed25519",
+  "fleet_key_path": "./fleet.key",
+  "known_hosts_path": "./known_hosts",
+  "slot": "",
+  "slot_cache_path": "./state/revssh_slot_cache",
+  "local_target": "127.0.0.1:22",
+  "ssh_bin": "",
+  "ssh_keygen_bin": "",
+  "log_path": "./logs/revssh-client.log",
+  "data_dir": "./state",
+  "owner_sid": ""
+}

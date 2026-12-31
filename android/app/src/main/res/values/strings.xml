@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RevSSH</string>
+    <string name="title_settings">设置</string>
+    <string name="title_import">导入引导包</string>
+
+    <string name="label_status">服务状态</string>
+    <string name="status_lamp">●</string>
+    <string name="label_service">保活服务：%1$s</string>
+    <string name="label_tunnel">隧道状态：%1$s</string>
+    <string name="label_device_fingerprint">设备指纹</string>
+    <string name="label_approve_guide">在云端审批：</string>
+    <string name="approve_command_format">revssh approve %1$s --alias &lt;name&gt; --kind adb --target-port %2$d</string>
+    <string name="action_copy">复制</string>
+    <string name="action_settings">设置</string>
+    <string name="action_import">导入引导包</string>
+    <string name="action_back">返回</string>
+    <string name="copied">已复制到剪贴板</string>
+    <string name="no_config">尚未导入引导包</string>
+    <string name="identity_only_hint">已清除损坏配置并生成新设备身份，请重新导入引导包并在云端重新审批</string>
+    <string name="status_running">运行中</string>
+    <string name="status_stopped">未运行</string>
+    <string name="status_start_failed">启动失败：%1$s</string>
+    <string name="tunnel_idle">空闲</string>
+    <string name="tunnel_pending">待审批（%1$s）</string>
+    <string name="tunnel_connecting">连接中</string>
+    <string name="tunnel_connected">已连接（%1$s）</string>
+    <string name="tunnel_hostkey_mismatch">主机密钥不匹配：%1$s</string>
+    <string name="tunnel_blacklisted">设备已被拉黑：%1$s</string>
+    <string name="tunnel_error">错误：%1$s</string>
+    <string name="notifications_allowed">通知权限已授予</string>
+    <string name="notifications_denied">通知权限未授予（不影响隧道）</string>
+
+    <string name="settings_keepalive_section">保活与卡片隐藏</string>
+    <string name="settings_keepalive_switch">启用后台保活（前台服务）</string>
+    <string name="settings_autostart_switch">开机自启（仅 BootReceiver 路径）</string>
+    <string name="settings_exclude_recents_switch">最近任务隐藏卡片</string>
+    <string name="settings_exclude_recents_warning">与国产 ROM 的「最近任务锁定」互斥；开启后生命周期会零写盘重施隐藏。</string>
+    <string name="settings_battery_section">电池优化白名单</string>
+    <string name="settings_battery_status">当前状态：%1$s</string>
+    <string name="settings_battery_allowed">已加入白名单</string>
+    <string name="settings_battery_not_allowed">未加入白名单</string>
+    <string name="settings_battery_open">打开电池优化设置</string>
+    <string name="settings_battery_rom_guide">国产 ROM 请同时允许自启动/后台高耗电：OriginOS → 应用与权限 → 权限管理 → 自启动，电池 → 后台耗电管理；MIUI/HyperOS → 自启动 + 省电无限制；ColorOS → 允许后台运行；EMUI → 启动管理手动管理。</string>
+    <string name="settings_accessibility_section">无障碍保活空壳（零隐私面）</string>
+    <string name="settings_accessibility_status">当前状态：%1$s</string>
+    <string name="settings_accessibility_enabled">已启用</string>
+    <string name="settings_accessibility_disabled">未启用（默认关闭）</string>
+    <string name="settings_accessibility_open">打开无障碍设置</string>
+    <string name="settings_accessibility_guide">若 Android 13+ 侧载后开关灰显：应用信息 → 右上角 ⋮ → 允许受限设置。该服务仅作进程存活锚点，不读取窗口内容。</string>
+    <string name="settings_notifications_guide">保活通知通道可单独静音；关闭通知或静音通道不会停止隧道。</string>
+
+    <string name="settings_adb_section">本地 ADB 托管</string>
+    <string name="settings_adb_switch">启用本地 adbd TCP 端口</string>
+    <string name="settings_adb_status">ADB 状态：%1$s</string>
+    <string name="settings_adb_warning">安全提示：开启后 adbd TCP 端口会在局域网可见（依赖 ADB RSA 公钥授权兜底）。可使用下方开关随时一键关闭；Shizuku 掉权后需重新激活。转发目标在通道层硬锁 127.0.0.1。</string>
+    <string name="settings_adb_disable">一键关闭本地 ADB TCP</string>
+    <string name="settings_adb_unknown">未知</string>
+    <string name="settings_adb_disabled">已手动停用</string>
+    <string name="settings_adb_listening">监听端口 %1$d</string>
+    <string name="settings_adb_ready">就绪（未监听）</string>
+    <string name="settings_adb_shizuku_unavailable">待激活 Shizuku</string>
+    <string name="settings_adb_error">错误：%1$s</string>
+
+    <string name="settings_identity_section">设备身份</string>
+    <string name="settings_identity_fingerprint">设备指纹：%1$s</string>
+    <string name="settings_reset_identity">重置设备身份</string>
+    <string name="settings_reset_confirm_title">重置设备身份</string>
+    <string name="settings_reset_confirm_first">重置后将生成新的 Ed25519 设备密钥，云端需要重新审批。确定继续？</string>
+    <string name="settings_reset_confirm_second">再次确认：旧设备身份将不可恢复，是否继续？</string>
+    <string name="settings_reset_done">已重置设备身份，请到云端重新审批。</string>
+    <string name="settings_reset_cleared">已清除损坏配置并重置设备身份，请重新导入引导包并在云端重新审批。</string>
+    <string name="settings_reset_failed">重置失败：%1$s</string>
+
+    <string name="import_title">导入单 JSON 引导包</string>
+    <string name="import_hint">仅接受严格单 JSON（≤64KiB），未知键/重复键将整单拒绝。优先使用系统文件选择（SAF）。</string>
+    <string name="import_select_file">选择 JSON 文件（首选）</string>
+    <string name="import_paste_clipboard">从剪贴板粘贴</string>
+    <string name="import_submit">导入</string>
+    <string name="import_empty">请输入或选择引导包 JSON</string>
+    <string name="import_success_title">导入成功</string>
+    <string name="import_success_message">设备指纹：%1$s\n%2$s\n请立即删除源 JSON 文件（如已保存到下载目录）。</string>
+    <string name="import_identity_preserved">已保留既有设备身份密钥与指纹</string>
+    <string name="import_identity_new">已生成新的设备身份密钥，需到云端重新审批</string>
+    <string name="import_failed_title">导入失败</string>
+    <string name="import_clipboard_cleared">剪贴板已清空</string>
+    <string name="import_clipboard_risk">提示：输入法云剪贴板可能保留历史，建议优先使用 SAF 文件选择。</string>
+    <string name="import_too_large">文件超过 64KiB 上限</string>
+    <string name="import_read_failed">读取所选文件失败</string>
+    <string name="import_source_reminder">请删除源文件</string>
+
+    <string name="accessibility_service_label">RevSSH 保活辅助</string>
+    <string name="accessibility_service_desc">仅作为进程存活锚点的零隐私空壳服务，不读取任何窗口内容或第三方应用事件。</string>
+    <string name="notification_channel_keepalive_name">后台保活（静音）</string>
+    <string name="notification_channel_keepalive_desc">常驻前台服务通知，可单独静音且不影响隧道运行</string>
+    <string name="notification_channel_alerts_name">RevSSH 告警（高优）</string>
+    <string name="notification_channel_alerts_desc">Shizuku 掉权、隧道异常断开等需要人工处理的告警</string>
+    <string name="notification_keepalive_title">RevSSH 后台保活</string>
+    <string name="notification_keepalive_text">反向隧道保活中</string>
+    <string name="notification_alert_shizuku_title">Shizuku 掉权提醒</string>
+    <string name="notification_alert_shizuku_text">Shizuku 未运行或授权已失效，请重新激活后恢复本地 ADB 托管。</string>
+    <string name="notification_alert_tunnel_title">隧道异常断开</string>
+    <string name="notification_alert_tunnel_text">反向 SSH 隧道非预期断开，正在按退避策略重连。</string>
+    <string name="notification_action_settings">打开设置</string>
+</resources>

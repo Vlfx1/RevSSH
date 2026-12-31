@@ -1,0 +1,10 @@
+{
+  "fleet_pubkeys": [
+    "REPLACE_WITH_YOUR_FLEET_ED25519_PUBLIC_KEY_BASE64_68CHARS"
+  ],
+  "enrollment_rate_limit_per_min": 20,
+  "pending_cap": 100,
+  "pending_ttl_seconds": 86400,
+  "ssh_config_path": "~/.ssh/config",
+  "managed_ssh_config_path": "~/.ssh/config.d/revssh.conf"
+}

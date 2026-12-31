@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "host": "<replace-with-cloud-hostname-or-ip>",
+  "port": 22,
+  "user": "tunnel-r",
+  "known_hosts": "<replace-with-cloud-hostname-or-ip> ssh-ed25519 <replace-with-68-char-ed25519-host-key-base64>",
+  "fleet_key": "<replace-with-fleet-ed25519-openssh-private-key-text>",
+  "adb_port": 5555,
+  "cloud_adb_pubkey": null
+}
